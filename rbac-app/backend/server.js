@@ -23,10 +23,9 @@ app.use(
 app.use(express.json({ limit: "100kb" }));
 // Routes
 app.use("/api/v1", require("./routes/auth")); // /auth/tokens, /me
-
-// app.use("/api/v1/users", require("./routes/users"));
-// app.use("/api/v1/roles", require("./routes/roles"));
-// app.use("/api/v1/permissions", require("./routes/permissions"));
+app.use("/api/v1/users", require("./routes/users"));
+app.use("/api/v1/roles", require("./routes/roles"));
+app.use("/api/v1/permissions", require("./routes/permissions"));
 
 // 404 cho endpoint không tồn tại
 app.use((req, res) =>
