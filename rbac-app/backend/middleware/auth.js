@@ -38,7 +38,7 @@ async function authenticate(req, res, next) {
 
   // Quyền hiệu lực = HỢP các permission của mọi role, tra lại ở MỖI request (BR 07)
   req.user = user;
-  req.permissions = new Set(user.roles.flatMap((r) => r.permissions));
+  req.permissions = new Set(user.roles.flatMap((r) => r.permissions)); // trả permission trong request để kiểm tra quyền khi truy cập các endpoint khác!
   next();
 }
 
