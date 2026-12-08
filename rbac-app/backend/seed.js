@@ -158,8 +158,7 @@ const USERS = [
     Role.deleteMany({}),
     User.deleteMany({}),
   ]);
-  await Promise.all([Permission.init(), Role.init(), User.init()]); // tạo unique
-  index;
+  await Promise.all([Permission.init(), Role.init(), User.init()]); // tạo unique index;
   await Permission.insertMany(PERMISSIONS);
   const roles = await Role.insertMany(ROLES);
   const roleId = Object.fromEntries(roles.map((r) => [r.code, r._id]));
